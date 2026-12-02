@@ -6,6 +6,13 @@ on:
   pull_request:
     branches:
       - main
+permissions:
+  contents: read
+  id-token: write   # Required for OIDC
+env:
+  NIX_CONFIG: |
+    extra-substituters = https://attic.iid.ciirc.cvut.cz/ros
+    extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
 jobs:
   populate-cache:
     name: "${{ matrix.build }} on ${{ matrix.os }}"
@@ -13,27 +20,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os:
+          - ubuntu-26.04
         build:
           - "gz-fortress"
           - "gz-harmonic"
-          # - "gz-ionic"
+          - "gz-ionic"
           - "gz-jetty"
           - "gz-rotary"
           - "ros-humble"
           - "ros-jazzy"
-          # - "ros-kilted"
+          - "ros-kilted"
           - "ros-lyrical"
           - "ros-rolling"
-          # - "pal-alum"
+          - "pal-alum"
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
-      - uses: cachix/cachix-action@v17
+      - uses: NixOS/nix-installer-action@v1
+      - uses: Mic92/niks3-action@v1
         with:
-          name: gepetto
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          extraPullNames: ros
+          server-url: https://nix.laas.fr
       - run: nix build -L ".#${{ matrix.build }}" -j 2 --cores 2
   complete:
     needs: populate-cache
@@ -48,12 +54,10 @@ jobs:
       - uses: jlumbroso/free-disk-space@main
         if: ${{ matrix.os == 'ubuntu' }}
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
-      - uses: cachix/cachix-action@v17
+      - uses: NixOS/nix-installer-action@v1
+      - uses: Mic92/niks3-action@v1
         with:
-          name: gepetto
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          extraPullNames: ros,baxter
+          server-url: https://nix.laas.fr
       - run: nix flake check -L --cores 4
   check:
     if: always()
