@@ -13,6 +13,9 @@ jobs:
   populate-cache:
     name: "${{ matrix.build }} on ${{ matrix.os }}"
     runs-on: "${{ matrix.os }}"
+    permissions:
+      contents: read
+      actions: read # optional: detect evicted cache entries upfront
     strategy:
       fail-fast: false
       matrix:
@@ -25,8 +28,9 @@ jobs:
       - uses: NixOS/nix-installer-action@v1
         with:
           extra-conf: |
-            extra-substituters = https://nix.laas.fr https://attic.iid.ciirc.cvut.cz/ros
+            extra-substituters = https://nix.laas.fr?priority=42 https://attic.iid.ciirc.cvut.cz/ros
             extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
+      - uses: Mic92/hestia@v3
       - uses: Mic92/niks3-action@v1
         with:
           server-url: https://nix.laas.fr
