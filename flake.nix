@@ -14,7 +14,12 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       { lib, ... }:
       let
-        inherit (inputs.flakoboros.lib) mkQtHelpers ros2gz pythonVersion;
+        inherit (inputs.flakoboros.lib)
+          mkQtHelpers
+          ros2gz
+          pythonVersion
+          getRosBasePackages
+          ;
         flakeModule = inputs.flake-parts.lib.importApply ./module.nix {
           inherit (inputs) flakoboros treefmt-nix;
         };
@@ -246,9 +251,9 @@
                       rosDistro = "humble";
                       gzDistro = ros2gz rosDistro;
                       env = pkgs.rosPackages.${rosDistro}.buildEnv {
-                        paths = lib.attrValues (
-                          lib.filterAttrs (n: _p: lib.hasPrefix "ros-${rosDistro}-" n) self'.packages
-                        );
+                        paths =
+                          lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-${rosDistro}-" n) self'.packages)
+                          ++ (getRosBasePackages pkgs rosDistro);
                         wrapPrograms = false;
                         postBuild = ''
                           rm $out/bin/ign
@@ -264,7 +269,7 @@
                         for ex in ament_index fastdds ign ipython ipython3 python python3 ros2 rviz2 xacro; do
                           makeWrapper ${env}/bin/$ex $out/bin/$ex \
                             --suffix PATH : "${env}/bin" \
-                            --suffix LD_LIBRARY_PATH : "${env}/lib" \
+                            --suffix LD_LIBRARY_PATH : "${env}/lib:${pkgs.mesa}/lib" \
                             --suffix PYTHONPATH : "${env}/${pkgs.python3.sitePackages}" \
                             --suffix CMAKE_PREFIX_PATH : "${env}" \
                             --suffix AMENT_PREFIX_PATH : "${env}" \
@@ -284,9 +289,9 @@
                       rosDistro = "jazzy";
                       gzDistro = ros2gz rosDistro;
                       env = pkgs.rosPackages.${rosDistro}.buildEnv {
-                        paths = lib.attrValues (
-                          lib.filterAttrs (n: _p: lib.hasPrefix "ros-${rosDistro}-" n) self'.packages
-                        );
+                        paths =
+                          lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-${rosDistro}-" n) self'.packages)
+                          ++ (getRosBasePackages pkgs rosDistro);
                         wrapPrograms = false;
                         postBuild = ''
                           rm $out/bin/gz
@@ -302,7 +307,7 @@
                         for ex in ament_index fastdds gz ipython ipython3 python python3 ros2 rviz2 xacro; do
                           makeWrapper ${env}/bin/$ex $out/bin/$ex \
                             --suffix PATH : "${env}/bin" \
-                            --suffix LD_LIBRARY_PATH : "${env}/lib" \
+                            --suffix LD_LIBRARY_PATH : "${env}/lib:${pkgs.mesa}/lib" \
                             --suffix PYTHONPATH : "${env}/${pkgs.python3.sitePackages}" \
                             --suffix CMAKE_PREFIX_PATH : "${env}" \
                             --suffix AMENT_PREFIX_PATH : "${env}" \
