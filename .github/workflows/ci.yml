@@ -25,7 +25,7 @@ jobs:
       - uses: NixOS/nix-installer-action@v1
         with:
           extra-conf: |
-            extra-substituters = https://attic.iid.ciirc.cvut.cz/ros
+            extra-substituters = https://nix.laas.fr https://attic.iid.ciirc.cvut.cz/ros
             extra-trusted-public-keys = ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q=
       - uses: Mic92/niks3-action@v1
         with:
