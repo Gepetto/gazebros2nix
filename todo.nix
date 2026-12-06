@@ -110,21 +110,6 @@ final: prev: {
       }
     );
 
-    ionic = prev.gazeboPackages.ionic.overrideScope (
-      _ionic-final: ionic-prev: {
-        inherit (final) dartsim urdfdom-headers urdfdom;
-        dart = final.dartsim;
-
-        # keep-sorted start block=yes
-        gz-msgs11 = relLibRubyGzFixup ionic-prev.gz-msgs11 "cmdmsgs11.rb";
-        gz-plugin3 = relLibRubyGzFixup ionic-prev.gz-plugin3 "cmdplugin3.rb";
-        gz-sdformat15 = relLibRubyGzFixup ionic-prev.gz-sdformat15 "cmdsdformat15.rb";
-        gz-sim9 = relLibRubyGzFixup ionic-prev.gz-sim9 "cmdmodel9.rb";
-        gz-tools2 = relBinRubyGzFixup ionic-prev.gz-tools2;
-        # keep-sorted end
-      }
-    );
-
     jetty = prev.gazeboPackages.jetty.overrideScope (
       _jetty-final: jetty-prev: {
         inherit (final) dartsim urdfdom-headers urdfdom;
@@ -635,32 +620,6 @@ final: prev: {
               tiago-pro-2dnav = null;
               tiago-pro-laser-sensors = null;
               tiago-pro-rgbd-sensors = null;
-              # keep-sorted end
-            }
-          );
-
-      kilted =
-        (prev.rosPackages.kilted.overrideScope (
-          kilted-final: kilted-prev:
-          (rosOverlay kilted-final kilted-prev) // (gzVendorOverlay kilted-final kilted-prev)
-        )).overrideScope
-          (
-            _kilted-final: kilted-prev: {
-              # keep-sorted start block=yes
-              gz-gui-vendor = kilted-prev.gz-gui-vendor.overrideAttrs {
-                postInstall = "";
-              };
-              gz-tools-vendor = kilted-prev.gz-tools-vendor.overrideAttrs {
-                postFixup = "";
-                qtWrapperArgs = [ ];
-              };
-              sdformat-urdf = (tmpOverride kilted-prev.sdformat-urdf "2.0.1-r2").overrideAttrs {
-                postPatch = ''
-                  substituteInPlace CMakeLists.txt --replace-fail \
-                    "find_package(urdfdom_headers 1.0.6 REQUIRED)" \
-                    "find_package(urdfdom_headers REQUIRED)"
-                '';
-              };
               # keep-sorted end
             }
           );

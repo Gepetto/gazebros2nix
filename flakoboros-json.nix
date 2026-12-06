@@ -39,7 +39,7 @@ writeTextFile {
       lib.concatMap (distro: lib.attrNames pkgs.rosPackages.${distro}) [
         "humble"
         "jazzy"
-        "kilted"
+        "lyrical"
         "rolling"
       ]
     );

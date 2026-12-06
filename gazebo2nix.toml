@@ -57,36 +57,6 @@ propagated = [ "libsodium" ]
 [harmonic.sdformat14]
 do_check = false
 
-[ionic.gz-common6]
-do_check = false
-propagated = [ "libz" ]
-[ionic.gz-fuel-tools10]
-do_check = false
-[ionic.gz-gui9]
-do_check = false
-[ionic.gz-launch8]
-do_check = false
-[ionic.gz-msgs11]
-do_check = false
-[ionic.gz-physics8]
-do_check = false
-[ionic.gz-plugin3]
-do_check = false
-[ionic.gz-rendering9]
-do_check = false
-propagated = [ "boost", "libz" ]
-[ionic.gz-sensors9]
-do_check = false
-[ionic.gz-sim9]
-do_check = false
-[ionic.gz-tools2]
-do_check = false
-[ionic.gz-transport14]
-do_check = false
-propagated = [ "libsodium" ]
-[ionic.sdformat15]
-do_check = false
-
 [jetty.gz-common7]
 do_check = false
 propagated = [ "libz" ]

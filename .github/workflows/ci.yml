@@ -22,12 +22,10 @@ jobs:
         build:
           - "gz-fortress"
           - "gz-harmonic"
-          - "gz-ionic"
           - "gz-jetty"
           - "gz-rotary"
           - "ros-humble"
           - "ros-jazzy"
-          - "ros-kilted"
           - "ros-lyrical"
           - "ros-rolling"
           - "pal-alum"
