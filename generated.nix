@@ -126,52 +126,6 @@ final: prev:
       }
     );
 
-    kilted = prev.rosPackages.kilted.overrideScope (
-      kilted-final: _kilted-prev:
-      final.lib.filesystem.packagesFromDirectoryRecursive {
-        inherit (kilted-final) callPackage;
-        directory = ./ros-pkgs/kilted;
-      }
-      // {
-        inherit (final.gazeboPackages.ionic)
-          # keep-sorted start
-          gz-cmake
-          gz-cmake4
-          gz-common
-          gz-common6
-          gz-fuel-tools
-          gz-fuel-tools10
-          gz-gui
-          gz-gui9
-          gz-launch
-          gz-launch8
-          gz-math
-          gz-math8
-          gz-msgs
-          gz-msgs11
-          gz-physics
-          gz-physics8
-          gz-plugin
-          gz-plugin3
-          gz-rendering
-          gz-rendering9
-          gz-sensors
-          gz-sensors9
-          gz-sim
-          gz-sim9
-          gz-tools
-          gz-tools2
-          gz-transport
-          gz-transport14
-          gz-utils
-          gz-utils3
-          sdformat
-          sdformat15
-          # keep-sorted end
-          ;
-      }
-    );
-
     lyrical = prev.rosPackages.lyrical.overrideScope (
       lyrical-final: _lyrical-prev:
       final.lib.filesystem.packagesFromDirectoryRecursive {

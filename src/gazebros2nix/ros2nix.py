@@ -324,9 +324,8 @@ def main():
                 environ["GZ_VERSION"] = {
                     "alum": "harmonic",
                     "jazzy": "harmonic",
-                    "kilted": "ionic",
                     "lyrical": "jetty",
-                    "rolling": "jetty",
+                    "rolling": "rotary",
                 }[distro]
             environ["IGNITION_VERSION"] = environ["IGN_VERSION"]
             environ["GAZEBO_VERSION"] = environ["GZ_VERSION"]

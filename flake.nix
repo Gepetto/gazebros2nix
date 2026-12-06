@@ -71,7 +71,6 @@
               inherit (pkgs.gazeboPackages)
                 fortress
                 harmonic
-                ionic
                 jetty
                 kura
                 rotary
@@ -80,7 +79,6 @@
                 alum
                 humble
                 jazzy
-                kilted
                 lyrical
                 rolling
                 ;
@@ -122,30 +120,6 @@
                   gz-harmonic =
                     let
                       gzDistro = "harmonic";
-                      env = pkgs.buildEnv {
-                        name = "gz-${gzDistro}-env";
-                        paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "gz-${gzDistro}-" n) self'.packages);
-                      };
-                    in
-                    pkgs.stdenv.mkDerivation {
-                      name = "gz-${gzDistro}";
-                      nativeBuildInputs = [ pkgs.qt5.wrapQtAppsHook ];
-                      dontUnpack = true;
-                      dontWrapQtApps = true;
-                      buildPhase = ''
-                        makeQtWrapper ${env}/bin/gz $out/bin/gz \
-                          --suffix QML2_IMPORT_PATH : ${qt5Helpers.QML2_IMPORT_PATH} \
-                          --suffix GZ_CONFIG_PATH : ${env}/share/gz \
-                          --set-default GZ_IP 127.0.0.1 \
-                          --set-default GZ_VERSION ${gzDistro}
-                      '';
-                      meta.mainProgram = "gz";
-                      passthru = { inherit env; };
-                    };
-
-                  gz-ionic =
-                    let
-                      gzDistro = "ionic";
                       env = pkgs.buildEnv {
                         name = "gz-${gzDistro}-env";
                         paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "gz-${gzDistro}-" n) self'.packages);
@@ -322,14 +296,6 @@
                       passthru = { inherit env; };
                     };
 
-                  ros-kilted = pkgs.rosPackages.kilted.buildEnv {
-                    name = "ros-kilted";
-                    paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-kilted-" n) self'.packages) ++ [
-                      self'.packages."gz-${ros2gz "kilted"}"
-                    ];
-                    wrapPrograms = false;
-                  };
-
                   ros-lyrical = pkgs.rosPackages.lyrical.buildEnv {
                     name = "ros-lyrical";
                     paths = lib.attrValues (lib.filterAttrs (n: _p: lib.hasPrefix "ros-lyrical-" n) self'.packages) ++ [
@@ -447,31 +413,6 @@
                       gz-utils2
                       sdformat
                       sdformat14
-                      # keep-sorted end
-                      ;
-                  }
-                )
-
-                // lib.mapAttrs' (n: lib.nameValuePair "gz-ionic-${n}") (
-                  lib.optionalAttrs (system == "x86_64-linux") {
-                    inherit (pkgs.gazeboPackages.ionic)
-                      # keep-sorted start
-                      gz-cmake
-                      gz-common
-                      gz-fuel-tools
-                      gz-gui
-                      gz-launch
-                      gz-math
-                      gz-msgs
-                      gz-physics
-                      gz-plugin
-                      gz-rendering
-                      gz-sensors
-                      gz-sim
-                      gz-tools
-                      gz-transport
-                      gz-utils
-                      sdformat
                       # keep-sorted end
                       ;
                   }
@@ -789,20 +730,6 @@
                     tiago-pro-moveit-config
                     tiago-pro-robot
                     tiago-pro-simulation
-                    # keep-sorted end
-                    ;
-                }
-
-                // lib.mapAttrs' (n: lib.nameValuePair "ros-kilted-${n}") {
-                  inherit (pkgs.rosPackages.kilted)
-                    # keep-sorted start
-                    agimus-controller
-                    agimus-controller-ros
-                    agimus-franka-description
-                    agimus-msgs
-                    linear-feedback-controller
-                    linear-feedback-controller-msgs
-                    ros2topic
                     # keep-sorted end
                     ;
                 }
