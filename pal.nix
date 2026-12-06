@@ -31,13 +31,11 @@ final: prev: {
               final.lib.nameValuePair "${pkg}-vendor" (
                 ros-prev."${pkg}-vendor".overrideAttrs (
                   {
-                    # cmakeFlags ? [ ],
                     propagatedBuildInputs ? [ ],
                     ...
                   }:
                   {
-                    # cmakeFlags = cmakeFlags ++ [ (final.lib.cmakeFeature "AMENT_VENDOR_POLICY" "NEVER_VENDOR") ];
-                    cmakeFlags = [ (final.lib.cmakeFeature "AMENT_VENDOR_POLICY" "NEVER_VENDOR") ];
+                    env.GZ_RELAX_VERSION_MATCH = "1";
                     propagatedBuildInputs = propagatedBuildInputs ++ [ ros-final."${pkg}" ];
                   }
                 )
@@ -115,13 +113,6 @@ final: prev: {
                 "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"
               ];
             };
-            gz-dartsim-vendor = alum-prev.gz-dartsim-vendor.overrideAttrs {
-              # env.GZ_RELAX_VERSION_MATCH = ""; TODO
-              postPatch = ''
-                substituteInPlace CMakeLists.txt --replace-fail \
-                  "$""{VERSION_MATCH} $""{LIB_VER_MAJOR}.$""{LIB_VER_MINOR}" ""
-              '';
-            };
             gz-ogre-next-vendor = alum-prev.gz-ogre-next-vendor.overrideAttrs (_super: {
               postPatch = ''
                 substituteInPlace CMakeLists.txt --replace-fail \
@@ -130,15 +121,6 @@ final: prev: {
                     SATISFIED TRUE"
               '';
             });
-            gz-tools-vendor = alum-prev.gz-tools-vendor.overrideAttrs (super: {
-              nativeBuildInputs = super.nativeBuildInputs ++ [ alum-final.gz-tools ];
-            });
-            gz-transport-vendor = alum-prev.gz-transport-vendor.overrideAttrs {
-              postPatch = ''
-                substituteInPlace CMakeLists.txt --replace-fail \
-                  "$""{VERSION_MATCH} $""{LIB_VER}" ""
-              '';
-            };
             kinematics-interface-kdl = alum-prev.kinematics-interface-kdl.overrideAttrs (super: {
               buildInputs = super.buildInputs ++ [ alum-final.ros2-control-test-assets ];
               doCheck = false;
