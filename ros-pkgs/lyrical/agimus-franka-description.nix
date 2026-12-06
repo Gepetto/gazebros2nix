@@ -28,8 +28,8 @@ buildRosPackage rec {
   src = fetchFromGitHub {
     owner = "agimus-project";
     repo = "agimus-franka-description";
-    rev = "528805aefbc2c47c87e2864e4180a535655ef738";
-    hash = "sha256-0z5GAgKMIa8qDPXJzQZzAhMlYBcb9Tk1nxuxRZKE7HU=";
+    rev = "118d46e33d13381b38ca38a0d8b3869e6d7a6637";
+    hash = "sha256-X/uwPe4m4thfX6Y8MuFKzmSzirUNqlT77AZXB3AYKog=";
   };
   sourceRoot = "source/";
 

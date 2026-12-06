@@ -37,8 +37,8 @@ buildRosPackage rec {
   src = fetchFromGitHub {
     owner = "agimus-project";
     repo = "agimus-controller";
-    rev = "630372d699f65d8175588937213637350e1b2bdc";
-    hash = "sha256-CFJIMPMJU4SLQi4AHYAed+Qje7X5rvfltAnz4FO/Zyg=";
+    rev = "d70dca936714dee83afe773d6711aa27c1a46131";
+    hash = "sha256-IDQ0ZlLKk9VZBohoMfmcLYDrh+RjZwm6REu4pd0Vc8A=";
   };
   sourceRoot = "source/agimus_controller_ros";
 

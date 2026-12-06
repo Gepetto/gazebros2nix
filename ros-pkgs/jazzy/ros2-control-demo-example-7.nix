@@ -52,8 +52,8 @@ buildRosPackage rec {
   src = fetchFromGitHub {
     owner = "ros-controls";
     repo = "ros2_control_demos";
-    rev = "5b8777c65ee8bc6eff74d24ce67438cc50cdc591";
-    hash = "sha256-ekhXOMT6hec6CQMzeUSfnxd5Z6bgclKL7ICg2Usbkdw=";
+    rev = "a4089b736c756065703333389818d1dba20c555e";
+    hash = "sha256-t8q5tG+BXy4db5X1AmRuh+BO9x/x6O4J5K+jqEapszI=";
   };
   sourceRoot = "source/example_7";
 

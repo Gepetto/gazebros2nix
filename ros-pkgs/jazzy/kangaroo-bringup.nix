@@ -45,13 +45,13 @@
 }:
 buildRosPackage rec {
   pname = "ros-jazzy-kangaroo-bringup";
-  version = "2.17.0";
+  version = "2.18.0";
 
   src = fetchFromGitHub {
     owner = "pal-robotics";
     repo = "kangaroo_robot";
     tag = version;
-    hash = "sha256-m5fC6XPHPqpdtkHVk4AN6GGIBEXI75FB6rVVMbopYv8=";
+    hash = "sha256-EiaxqSFtEzo1hQTclHtAcrHUkL0xtOASZ66i36vY458=";
   };
   sourceRoot = "source/kangaroo_bringup";
 

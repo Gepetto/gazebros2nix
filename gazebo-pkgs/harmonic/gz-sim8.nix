@@ -50,7 +50,7 @@
 }:
 stdenv.mkDerivation {
   pname = "gz-harmonic-gz-sim8";
-  version = "8.15.0";
+  version = "8.16.0";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -58,8 +58,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-sim";
-    tag = "gz-sim8_8.15.0";
-    hash = "sha256-+yky9r1AqoJNTcCnYJlBl/1LUEos68dY8eOOyot3DVg=";
+    tag = "gz-sim8_8.16.0";
+    hash = "sha256-tn076DF7VVO59qb/lEcGoXKASTgOpcH8NsdlHVMJUOY=";
   };
 
   __structuredAttrs = true;

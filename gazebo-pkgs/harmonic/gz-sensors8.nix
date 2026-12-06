@@ -28,7 +28,7 @@
 }:
 stdenv.mkDerivation {
   pname = "gz-harmonic-gz-sensors8";
-  version = "8.3.0";
+  version = "8.4.0";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -36,8 +36,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-sensors";
-    tag = "gz-sensors8_8.3.0";
-    hash = "sha256-/FNpDG8IAHzhJEvh7LTEPjatO163t1W3uBV3PQHaLcI=";
+    tag = "gz-sensors8_8.4.0";
+    hash = "sha256-xMa9n0/Haj3whiSiBI5tv3jtXdEak1Cfni1hCGiCmZU=";
   };
 
   __structuredAttrs = true;

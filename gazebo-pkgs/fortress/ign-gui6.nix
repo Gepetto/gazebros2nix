@@ -23,7 +23,7 @@
 }:
 stdenv.mkDerivation {
   pname = "ign-fortress-ign-gui6";
-  version = "6.9.0";
+  version = "6.10.0";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -31,8 +31,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-gui";
-    tag = "ignition-gui6_6.9.0";
-    hash = "sha256-vyz9QQGdQgBnrCe4KjJ601Q9E5JYPYruj7sCoz0zneM=";
+    tag = "ignition-gui6_6.10.0";
+    hash = "sha256-lH03n6V7FVRhew3uEoZQvCjTprbIbX0RskVyLor4QK8=";
   };
 
   __structuredAttrs = true;
