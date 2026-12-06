@@ -28,6 +28,7 @@ branch = "jazzy"
 branch = "jazzy"
 [alum."gazebo-release/gz_tools_vendor"]
 branch = "jazzy"
+native = ["gz-tools"]
 [alum."gazebo-release/gz_transport_vendor"]
 branch = "jazzy"
 [alum."gazebo-release/gz_utils_vendor"]
