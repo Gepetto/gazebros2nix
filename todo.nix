@@ -54,14 +54,6 @@ final: prev: {
         ign-common4 = fortress-prev.ign-common4.overrideAttrs (super: {
           propagatedBuildInputs = super.propagatedBuildInputs ++ [ final.freeimage ];
         });
-        ign-gui6 = (tmpOverride fortress-prev.ign-gui6 "6.9.0").overrideAttrs {
-          patches = [
-            (final.fetchpatch2 {
-              url = "https://github.com/gazebosim/gz-gui/pull/696.patch?full_index=1";
-              hash = "sha256-NIk6UAViwK/qwPk4LiyByZkfDEuh7Tc9RdHyRXRjd4I=";
-            })
-          ];
-        };
         ign-rendering6 = fortress-prev.ign-rendering6.overrideAttrs (super: {
           propagatedBuildInputs = super.propagatedBuildInputs ++ [ final.freeimage ];
         });
