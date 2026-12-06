@@ -8,6 +8,7 @@
   ament-cmake-test,
   ament-cmake-vendor-package,
   cmake,
+  gz-tools,
 
   # buildInputs
   gz-cmake-vendor,
@@ -49,6 +50,7 @@ buildRosPackage rec {
     ament-cmake-test
     ament-cmake-vendor-package
     cmake
+    gz-tools
   ];
   buildInputs = [
     ament-cmake-core

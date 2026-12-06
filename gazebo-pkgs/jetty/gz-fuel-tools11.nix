@@ -23,7 +23,7 @@
 }:
 stdenv.mkDerivation {
   pname = "gz-jetty-gz-fuel-tools11";
-  version = "11.0.0";
+  version = "11.0.1";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -31,8 +31,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-fuel-tools";
-    tag = "gz-fuel-tools11_11.0.0";
-    hash = "sha256-IFnaXBURpN5xTCxFjlcZk9n0sCsUnPBr3NUZrf7Xde0=";
+    tag = "gz-fuel-tools11_11.0.1";
+    hash = "sha256-Kd1+zJzHQrhq2aMymSGKMuDSEmolxbECFkXEtjWbEbw=";
   };
 
   __structuredAttrs = true;

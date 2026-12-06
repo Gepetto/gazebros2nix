@@ -13,6 +13,7 @@
   kdl-parser,
   kinematics-interface,
   pluginlib,
+  realtime-tools,
   ros2-control-cmake,
   tf2-eigen-kdl,
 
@@ -53,6 +54,7 @@ buildRosPackage rec {
     kdl-parser
     kinematics-interface
     pluginlib
+    realtime-tools
     ros2-control-cmake
     tf2-eigen-kdl
   ];
@@ -62,6 +64,7 @@ buildRosPackage rec {
     kdl-parser
     kinematics-interface
     pluginlib
+    realtime-tools
     tf2-eigen-kdl
   ];
   checkInputs = [

@@ -40,13 +40,13 @@
 }:
 buildRosPackage rec {
   pname = "ros-alum-gz-gui-vendor";
-  version = "0.0.5";
+  version = "0.0.6";
 
   src = fetchFromGitHub {
     owner = "gazebo-release";
     repo = "gz_gui_vendor";
     tag = version;
-    hash = "sha256-mLAZI/HO+IzYuoMldZdz804iWG2GjSl4tQAwGm40cBs=";
+    hash = "sha256-tkaztei+DRO349rB3eju/j2o18O6hMfS4tAsnNxkZhs=";
   };
   sourceRoot = "source/";
 
@@ -124,7 +124,7 @@ buildRosPackage rec {
   doCheck = true;
 
   meta = {
-    description = "Vendor package for: gz-gui8 8.4.0
+    description = "Vendor package for: gz-gui8 8.5.0
 
     Gazebo GUI : Graphical interfaces for robotics applications";
     license = with lib.licenses; [ asl20 ];

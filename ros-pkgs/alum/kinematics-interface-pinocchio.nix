@@ -12,6 +12,7 @@
   kinematics-interface,
   pinocchio,
   pluginlib,
+  realtime-tools,
   ros2-control-cmake,
 
   # propagatedBuildInputs
@@ -51,6 +52,7 @@ buildRosPackage rec {
     kinematics-interface
     pinocchio
     pluginlib
+    realtime-tools
     ros2-control-cmake
   ];
   propagatedBuildInputs = [
@@ -59,6 +61,7 @@ buildRosPackage rec {
     kinematics-interface
     pinocchio
     pluginlib
+    realtime-tools
   ];
   checkInputs = [
     ament-cmake-gmock

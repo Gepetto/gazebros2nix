@@ -25,7 +25,7 @@
 }:
 stdenv.mkDerivation {
   pname = "gz-harmonic-gz-transport13";
-  version = "13.7.0";
+  version = "13.7.1";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -33,8 +33,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-transport";
-    tag = "gz-transport13_13.7.0";
-    hash = "sha256-wPN4S8XMji/ygwGvFUtgVAQO6d4miFmp4OYBkU5l4Vs=";
+    tag = "gz-transport13_13.7.1";
+    hash = "sha256-NtKIgRwBN8aLfP+Se86O5WUZrEfAgHCnQk4d4tweBBY=";
   };
 
   __structuredAttrs = true;

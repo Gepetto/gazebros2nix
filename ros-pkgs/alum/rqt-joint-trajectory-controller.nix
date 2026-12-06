@@ -17,6 +17,7 @@
   rqt-gui,
   rqt-gui-py,
   trajectory-msgs,
+  urdfdom-py,
 
   # checkInputs
   launch-testing,
@@ -56,6 +57,7 @@ buildRosPackage rec {
     rqt-gui
     rqt-gui-py
     trajectory-msgs
+    urdfdom-py
   ];
   checkInputs = [
     launch-testing

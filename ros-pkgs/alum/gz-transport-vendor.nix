@@ -39,13 +39,13 @@
 }:
 buildRosPackage rec {
   pname = "ros-alum-gz-transport-vendor";
-  version = "0.0.10";
+  version = "0.0.11";
 
   src = fetchFromGitHub {
     owner = "gazebo-release";
     repo = "gz_transport_vendor";
     tag = version;
-    hash = "sha256-yfsXSZCyvmvHXiYYA4H08nj60wtsGnihOTPe2MM7E6s=";
+    hash = "sha256-paq5CpS+Y0wWhXM9OJOmFXanr4sSejhQBMTKXdpeIgM=";
   };
   sourceRoot = "source/";
 
@@ -112,7 +112,7 @@ buildRosPackage rec {
   doCheck = true;
 
   meta = {
-    description = "Vendor package for: gz-transport13 13.7.0
+    description = "Vendor package for: gz-transport13 13.7.1
 
     Gazebo Transport: Provides fast and efficient asynchronous message passing, services, and data logging.";
     license = with lib.licenses; [ asl20 ];

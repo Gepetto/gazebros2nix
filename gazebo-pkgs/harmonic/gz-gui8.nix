@@ -31,7 +31,7 @@
 }:
 stdenv.mkDerivation {
   pname = "gz-harmonic-gz-gui8";
-  version = "8.4.0";
+  version = "8.5.0";
 
   rosPackage = true;
   dontWrapQtApps = true;
@@ -39,8 +39,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "gazebosim";
     repo = "gz-gui";
-    tag = "gz-gui8_8.4.0";
-    hash = "sha256-gf9XZzAX2g6r9ThIA0v2H2X/+uu9VnwvyvrdL5ZazM0=";
+    tag = "gz-gui8_8.5.0";
+    hash = "sha256-c9myH2eeRj5/mHSWILnB1M2tOJvfz46sTxH493V0pFA=";
   };
 
   __structuredAttrs = true;

@@ -54,14 +54,6 @@ final: prev: {
         ign-common4 = fortress-prev.ign-common4.overrideAttrs (super: {
           propagatedBuildInputs = super.propagatedBuildInputs ++ [ final.freeimage ];
         });
-        ign-gui6 = (tmpOverride fortress-prev.ign-gui6 "6.9.0").overrideAttrs {
-          patches = [
-            (final.fetchpatch2 {
-              url = "https://github.com/gazebosim/gz-gui/pull/696.patch?full_index=1";
-              hash = "sha256-NIk6UAViwK/qwPk4LiyByZkfDEuh7Tc9RdHyRXRjd4I=";
-            })
-          ];
-        };
         ign-rendering6 = fortress-prev.ign-rendering6.overrideAttrs (super: {
           propagatedBuildInputs = super.propagatedBuildInputs ++ [ final.freeimage ];
         });
@@ -84,18 +76,6 @@ final: prev: {
         dart = final.dartsim;
 
         # keep-sorted start block=yes
-        gz-gui8 = (tmpOverride harmonic-prev.gz-gui8 "8.4.0").overrideAttrs {
-          patches = [
-            (final.fetchpatch2 {
-              url = "https://github.com/gazebosim/gz-gui/pull/700.patch?full_index=1";
-              hash = "sha256-MId7fumD01PSsAUtRw1sydLNQJLxakiPDcSwale8K20=";
-            })
-            (final.fetchpatch2 {
-              url = "https://github.com/gazebosim/gz-gui/pull/745.patch?full_index=1";
-              hash = "sha256-vlgLYgSHZC/ga2xxgI6AJapq45K3xH9IQBSCOct5Yx0=";
-            })
-          ];
-        };
         gz-launch7 = (tmpOverride harmonic-prev.gz-launch7 "7.1.2").overrideAttrs {
           # ref. https://github.com/gazebosim/gz-launch/pull/329
           postPatch = ''
