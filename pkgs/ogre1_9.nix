@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
 
   cmakeFlags = [
     "-DOGRE_BUILD_SAMPLES=${toString withSamples}"
+    "-DCMAKE_CXX_STANDARD=14"
   ]
   ++ map (x: "-DOGRE_BUILD_PLUGIN_${x}=on") (
     [
