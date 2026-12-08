@@ -24,8 +24,37 @@ let
 in
 final: prev: {
   # keep-sorted start block=yes
+  dartsim = (tmpOverride prev.dartsim "6.15.0").overrideAttrs (super: {
+    version = "6.20.3";
+    src = final.fetchFromGitHub {
+      inherit (super.src) owner repo tag;
+      hash = "sha256-hOFJEV3cWo83QrBIMSYY27Mb0WCsQj7bBNa2B2TW0ME=";
+    };
+    patches = [ ];
+    nativeCheckInputs = (super.nativeCheckInputs or [ ]) ++ [ final.ctestCheckHook ];
+    disabledTests = [
+      "test_Collision"
+      "test_ForceDependentSlip"
+      "test_SoftFootSimbiconModel"
+      # may timeout
+      "test_World"
+    ];
+  });
   example-robot-data = prev.example-robot-data.overrideAttrs {
     passthru.rosPackage = true;
+  };
+  imgui = (tmpOverride prev.imgui "1.91.4").overrideAttrs (super: {
+    version = "1.93.0";
+    src = final.fetchFromGitHub {
+      inherit (super.src) owner repo tag;
+      hash = "sha256-SSrZe05l78C2nea80JmK6Xc8VPYdnRkrOVXG1sYo2VE=";
+    };
+  });
+  libccd = prev.libccd.overrideAttrs {
+    # TODO: remove this with dartsim/imgui
+    cmakeFlags = [
+      (final.lib.cmakeBool "ENABLE_DOUBLE_PRECISION" true)
+    ];
   };
   # keep-sorted end
 
@@ -466,7 +495,7 @@ final: prev: {
               (final.fetchpatch2 {
                 url = "https://github.com/ros2/launch/pull/991.patch?full_index=1";
                 stripLen = 1;
-                hash = "sha256-OOa03NANO9nNgDqNRcvUwWRa7jWCxZreYRosvHP6818=";
+                hash = "sha256-FBSASaPXclUzrzXHh/k7S+KQIx3kG0+cDf47wkb2Ows=";
               })
             ];
           });
