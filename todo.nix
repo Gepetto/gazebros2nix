@@ -78,6 +78,7 @@ final: prev: {
         });
         ign-rendering6 = fortress-prev.ign-rendering6.overrideAttrs (super: {
           propagatedBuildInputs = super.propagatedBuildInputs ++ [ final.freeimage ];
+          env.NIX_CFLAGS_COMPILE = "-I${final.ogre1_9}/include/OGRE/RenderSystems/GL";
         });
         ign-tools1 = (tmpOverride fortress-prev.ign-tools1 "1.5.0").overrideAttrs {
           # ref. https://github.com/gazebosim/gz-tools/pull/173 merged
