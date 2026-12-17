@@ -9,8 +9,11 @@
   buildStandalone ? true,
 
   crocoddyl,
+  meshcat,
   mim-solvers,
   numdifftools,
+  pyyaml,
+  tkinter,
 }:
 toPythonModule (
   pkgs.colmpc.overrideAttrs (super: {
@@ -32,9 +35,13 @@ toPythonModule (
       pythonImportsCheckHook
     ];
 
+    # the examples run as unit tests
     checkInputs = [
+      meshcat
       mim-solvers
       numdifftools
+      pyyaml
+      tkinter
     ];
 
     pythonImportsCheck = [ "colmpc" ];

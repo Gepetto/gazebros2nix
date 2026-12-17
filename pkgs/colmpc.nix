@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "colmpc";
-  version = "0.4.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "agimus-project";
     repo = "colmpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x64bhA9ukmRf34PMNgVlwzdazwkIP8VBfG9W/KUVVBE=";
+    hash = "sha256-adMS/OvMLXs5j9HjY/wFuX+ZnyPLQbe7szkX4K3hZDw=";
   };
 
   env.NIX_CFLAGS_COMPILE = "-DCOAL_DISABLE_HPP_FCL_WARNINGS";
